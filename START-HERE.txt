@@ -1,0 +1,23 @@
+CODE0  /  PRODUCT MANAGEMENT STUDY
+
+Open Code0-Product-Study.pdf first. It contains the full 20-page study with a clickable contents list and source links.
+
+For a two-minute product walkthrough, open Review-Checks-Prototype.html in a browser after extracting the archive. It uses a simulated test result and works offline.
+
+Live prototype
+https://govindmishra2083.github.io/Code0-PM-Submission/
+
+1. Compare the desk.test.jsx and api.test.js tabs. Which assertion would check a double-click?
+2. Choose “Find a test for this claim” and “Approve and run once”.
+3. Select a decision and explain which behavior the mock API actually covers.
+4. Save the decision and simulate a file change. Inspect what happens to the saved evidence.
+5. Review and rerun with the skipped or untrusted scenario. Look for the earlier decision.
+
+The Documents folder holds separate PDFs of the report, ranked opportunities, five usage examples, three proposals and the PRD. Each includes the study’s evidence notes and sources.
+
+The checks folder includes two independent Mongoose probes and a compact record of the focused Vitest run. See checks/README.md for setup and limitations.
+
+Public repository explored
+https://github.com/Automattic/mongoose
+
+Kitroom is the local lending application used to exercise that dependency. No Kitroom checkout is required to read the study, use the prototype or run the Mongoose probe.

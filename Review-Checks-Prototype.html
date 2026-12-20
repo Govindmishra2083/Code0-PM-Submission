@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Checks · A Code0 product proposal by Govind Shamsher Mishra</title>
+<meta name="description" content="Try a simulated Code0 review. Connect one claim to a test, record what it proves and see when the result goes out of date.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#142838;font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+:root{--teal:#006758;--ink:#142838;--muted:#506371;--line:#cfdbd7}
+header,.bar,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{background:var(--ink);color:white;padding:19px max(5%,calc((100% - 1130px)/2));flex-wrap:wrap}
+.brand{font-size:16px;font-weight:700}.brand:before{content:'';display:inline-block;width:11px;height:11px;background:#d9fe88;margin-right:10px}
+small,.kicker,.chip,.num{font:700 12px/1.5 Consolas,monospace;letter-spacing:.035em}
+header small{color:#d9fe88}main{width:min(1130px,92%);margin:40px auto}
+h1,h2,h3,p,blockquote{margin:0}h1{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-1.2px}
+p{color:var(--muted);margin-top:10px}button,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}
+button,select,textarea{border:1px solid #9eb6b1;padding:10px 13px;background:white;border-radius:7px;font-weight:600}
+button:hover{background:#e9f5ee}button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ce812a;outline-offset:3px}
+.primary{background:var(--teal);border-color:var(--teal);color:#fff}.primary:hover{background:#045043}
+.kicker{color:var(--teal);text-transform:uppercase}.top{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(350px,1fr);border-radius:13px;overflow:hidden;border:1px solid #c6d4d0;box-shadow:0 12px 40px #132e3810;margin-top:26px}
+.editor{background:var(--ink);color:#edf3fa;min-width:0}.bar{padding:15px 21px;border-bottom:1px solid #ffffff1e;font:13px Consolas,monospace;flex-wrap:wrap}.editor .bar span{color:#b9cbd5}
+.tabs{color:#b5cbd4;background:#1c3546;padding:15px 24px;font:13px Consolas,monospace}.tabs b{color:#fff;padding-bottom:12px;border-bottom:2px solid #d9fe88}
+.tabs{display:flex;gap:20px;padding-block:0}
+.tabs button{background:transparent;border:0;border-radius:0;color:inherit;padding:14px 0 11px;font-size:inherit;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:#fff;border-color:#d9fe88}
+.tabs button:hover{color:#d9fe88}
+.tools{gap:16px;flex-wrap:wrap}.tools a{font-size:14px;font-weight:600;color:var(--teal);text-underline-offset:4px}
+.prior{margin-top:18px;color:var(--muted);font-size:13px}.prior summary{cursor:pointer;font-weight:600}
+.code{padding:23px 0;color:#d3e2ed;font:14px/2 Consolas,monospace;overflow-wrap:anywhere}.code div{display:flex;white-space:pre-wrap;padding:0 15px 0 0}.num{display:inline-block;text-align:right;margin-right:20px;color:#9eb8c6;width:45px;flex:none;font-size:13px;line-height:28px}.code .hot{background:#264a50;color:#d9fe88}.comment{color:#9dbfc6}
+.editor article{margin:6px 26px 26px;padding:18px 20px;background:#213d4d;border-left:3px solid #d9fe88;border-radius:4px}.editor article p{color:#e2ebf4;font-size:14px}.editor small{color:#d9fe88}
+aside{background:white;min-width:0}.steps{padding:21px 22px 0;display:flex;gap:6px}.steps span{height:4px;background:#e0e9e6;flex:1}.steps .on{background:var(--teal)}
+#panel{padding:20px 24px 25px;overflow-wrap:anywhere}h2{font-size:23px;line-height:1.22;margin:9px 0;letter-spacing:-.5px}h2:focus{outline:0}
+blockquote,.callout{margin:16px 0;padding:14px 16px;border-radius:7px;white-space:pre-wrap}
+blockquote{background:#e2f4ed;color:#075444;font-weight:600}.callout{background:#f2f5f7;font-size:14px}.warn{color:#78470d;background:#fff0d2}.err{color:#96372e;background:#fce9e3}
+label{font-size:13px;display:block;font-weight:650;margin-top:14px}
+select,textarea{display:block;width:100%;margin-top:6px;font-size:14px;font-weight:400}textarea{resize:vertical;min-height:78px}
+nav{justify-content:start;margin-top:20px;flex-wrap:wrap;gap:9px}nav button{font-size:14px}
+.chip{display:inline-block;padding:4px 9px;margin-right:5px;border-radius:4px;background:#def4e9;color:#005348}.chip.warn{background:#ffedcb;color:#754809}.chip.err{color:#96372e;background:#fce9e3}
+code{font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere}footer{display:flex;gap:16px;align-items:baseline;margin:20px 0;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}.meta{font-size:13px;color:var(--muted)}.sr{position:absolute;left:-9999px}
+@media(max-width:830px){.stage{grid-template-columns:1fr}aside{grid-row:1}.editor{grid-row:2}main{margin:26px auto}.top{gap:14px}.code{font-size:12px}.num{margin-right:11px;width:30px}.steps,#panel{padding-left:17px;padding-right:17px}.bar{font-size:12px}.tabs{padding:0 14px;font-size:12px}header{gap:6px}.tools{justify-content:space-between;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">Code0 &nbsp; / &nbsp; Review Checks</div><small>PRODUCT CONCEPT &nbsp; · &nbsp; SIMULATED RUNS</small></header>
+<main>
+<div class="top"><div><h1>What did the test actually check?</h1><p>Explore a checkout review in Kitroom. This prototype works offline and executes no code from the project.</p></div>
+<div class="flex tools"><a href="Code0-Product-Study.pdf" target="_blank" rel="noopener">Read the study (PDF)</a><button id="reset">Start over</button></div></div>
+<section class="stage" aria-label="Review Checks prototype">
+<section class="editor" aria-label="Illustrative test excerpt">
+<div class="bar">KITROOM &nbsp; / &nbsp; TESTS <span id="snap">Snapshot A</span></div>
+<div class="tabs" role="group" aria-label="Compare test scopes">
+<button id="uiTab" aria-pressed="true" aria-controls="uiCode">desk.test.jsx</button>
+<button id="apiTab" aria-pressed="false" aria-controls="apiCode">api.test.js</button>
+</div>
+<div id="uiCode">
+<div class="code" aria-label="Simplified test">
+<div><span class="num">58</span>it('sends a single checkout on a double-click',</div>
+<div><span class="num">59</span>  async () =&gt; {</div>
+<div class="comment"><span class="num">60</span>    // First request loads the inventory.</div>
+<div><span class="num">61</span>    const user = await startCheckout(api);</div>
+<div class="hot"><span class="num">62</span>    await user.dblClick(confirmButton);</div>
+<div class="hot"><span class="num">63</span>    expect(api).toHaveBeenCalledTimes(2);</div>
+<div><span class="num">64</span>  });</div>
+</div>
+<article><small>WHAT COUNTS AS EVIDENCE?</small><p>The test uses a mock API. Two calls mean one initial read and one checkout. Nothing here sends competing requests to MongoDB.</p></article>
+</div>
+<div id="apiCode" hidden>
+<div class="code" aria-label="Simplified API test">
+<div><span class="num">143</span>it('admits one winner per pair', async () =&gt; {</div>
+<div><span class="num">144</span>  const item = await createCamera();</div>
+<div class="hot"><span class="num">145</span>  const results = await Promise.all([</div>
+<div class="hot"><span class="num">146</span>    checkout(item, 'Lee'), checkout(item, 'Sam')</div>
+<div><span class="num">147</span>  ]);</div>
+<div><span class="num">148</span>  assert.deepEqual(statuses(results), [200, 409]);</div>
+<div><span class="num">149</span>});</div>
+</div>
+<article><small>API TEST &nbsp; / &nbsp; OUTSIDE THIS RUN</small><p>This check needs two requests for the same camera and a database read to verify the winner. Viewing the example keeps the React test selected.</p></article>
+</div>
+<article><small>SEPARATE QUESTION &nbsp; / &nbsp; API</small><p>If two browsers try to borrow the same item, can both succeed? That requires the independent backend test in <code>tests/api.test.js</code>. It stays open in this UI-only run.</p></article>
+<div class="bar"><span>Simplified excerpt · illustrative line numbers</span></div>
+</section>
+<aside><div class="steps" aria-hidden="true"></div><div id="panel" aria-live="polite"></div></aside>
+</section>
+<footer><b>Try a second path</b> Change the run scenario at preview or simulate a file change after saving. Notes stay in this tab until reset or reload.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const panel=el('panel');
+const testTitle='desk requests › sends a single checkout on a double-click and uses the returned record';
+const choice='<blockquote>Double-clicking should send one checkout request.</blockquote>';
+let snapshot, timer, decision, note, scenario, runOn, previous;
+function showExample(api){
+  el('uiTab').setAttribute('aria-pressed',String(!api));
+  el('apiTab').setAttribute('aria-pressed',String(api));
+  el('uiCode').hidden=api;
+  el('apiCode').hidden=!api;
+}
+el('uiTab').onclick=()=>showExample(false);
+el('apiTab').onclick=()=>showExample(true);
+function page(index,name,title,content){
+  document.querySelector('.steps').innerHTML=[1,2,3,4].map(n=>'<span class="'+(n<=index?'on':'')+'"></span>').join('');
+  el('snap').textContent='Snapshot '+snapshot;
+  panel.innerHTML='<div class="kicker">'+index+' / 4 &nbsp; · &nbsp; '+name+'</div><h2 tabindex="-1">'+title+'</h2>'+content;
+  if(previous){
+    const details=document.createElement('details');
+    details.className='prior';
+    const summary=document.createElement('summary');
+    summary.textContent='Earlier decision · Snapshot '+previous.snapshot+' · Out of date';
+    const text=document.createElement('p');
+    text.textContent=previous.result+' · '+previous.decision+' — '+previous.note;
+    details.append(summary,text);
+    panel.append(details);
+  }
+  const heading=panel.querySelector('h2');
+  heading.focus({preventScroll:true});
+  if(heading.getBoundingClientRect().top<0)heading.scrollIntoView({block:'start'});
+}
+function btn(action,text,primary=true){return '<button type="button" class="'+(primary?'primary':'')+'" data-do="'+action+'">'+text+'</button>'}
+function nav(...b){return '<nav>'+b.join('')+'</nav>'}
+function reset(){clearTimeout(timer);previous=null;snapshot='A';scenario='pass';decision='';note='';runOn='';showExample(false);home()}
+function home(){
+ page(1,'Chat · Design review','Select a claim','<p>One form submission and two simultaneous clients are different questions. Start with the UI behavior below.</p>'+choice+
+ '<p class="meta">Selected layer &nbsp; / &nbsp; React form</p>'+nav(btn('preview','Find a test for this claim'),btn('open','Keep as an open note',false)))
+}
+function unresolved(){
+ page(1,'Open note','No test has run',choice+'<p>The question is still open. Select a matching test when one becomes available.</p>'+nav(btn('preview','Find a test'),btn('home','Back',false)))
+}
+function preview(){
+ showExample(false);
+ page(2,'Preview','Approve one local check','<p class="meta">kitroom-mern &nbsp; · &nbsp; Vitest 5.1.2 &nbsp; · &nbsp; Snapshot '+snapshot+'</p><div class="callout"><code>tests/desk.test.jsx:58</code><p>'+testTitle+'</p></div>'+
+ '<label for="scenario">Simulated run scenario</label><select id="scenario"><option value="pass">Selected test passes</option><option value="skip">Selected test skipped</option><option value="fail">Assertion fails</option><option value="block">Untrusted workspace</option><option value="missing">No matching test</option><option value="timeout">Runner times out</option></select>'+
+ '<div id="permission" class="callout warn"></div><nav id="controls"></nav>')
+ el('scenario').value=scenario;el('scenario').onchange=e=>{scenario=e.target.value;permission()};permission()
+}
+function permission(){
+ const blocked=scenario==='block'||scenario==='missing';
+ el('permission').textContent=scenario==='block'?'Restricted Mode. The claim remains open. No tests can run here.':scenario==='missing'?'The selected case cannot be located. Keep the question open.':'In the proposed extension, project configuration and setup code may also run. This simulation starts no process.';
+ el('controls').innerHTML=blocked?btn('open','Keep open')+btn('home','Back',false):btn('run','Approve and run once')+btn('home','Cancel',false);
+}
+function run(){
+ if(['block','missing'].includes(scenario))return;
+ runOn=snapshot;
+ page(3,'Simulated run','Running the selected test…','<p>'+testTitle+'</p>'+nav(btn('cancel','Stop run',false)));
+ timer=setTimeout(()=>{timer=null;if(scenario==='timeout')problem('Run timed out','The simulated time limit expired. No result was saved.');else if(scenario==='skip')problem('Selected case skipped','A sibling passed, but this case did not run. Keep the question open.');else result()},900)
+}
+function problem(title,message){
+ page(3,'Unresolved',title,'<div class="callout warn">'+message+'</div>'+choice+nav(btn('preview','Review and retry'),btn('open','Keep open',false)))
+}
+function result(){
+ const passed=scenario==='pass';
+ page(3,'Result','Assess the scope','<span class="chip '+(passed?'':'err')+'">'+(passed?'1 PASSED':'1 FAILED')+'</span><span class="chip warn">6 SKIPPED</span><p class="meta">'+testTitle+'</p>'+
+ (passed?'<p>One inventory read and one checkout were observed in a mock API.</p>':'<div class="callout err">Illustrative failure. Expected two total calls, received three.</div>')+
+ '<label for="verdict">Your assessment</label><select id="verdict"><option value="">Choose a decision</option><option>Supports this claim</option><option>Contradicts this claim</option><option>Inconclusive</option></select>'+
+ '<label for="note">Scope note</label><textarea id="note" maxlength="250" placeholder="What does this check leave open?"></textarea>'+
+ nav(btn('save','Save decision'),btn('preview','Back',false)));
+ el('note').value=note;
+ const validate=()=>panel.querySelector('[data-do="save"]').disabled=!el('verdict').value||!el('note').value.trim();
+ el('verdict').onchange=validate;el('note').oninput=validate;validate()
+}
+function save(){
+ if(!el('verdict').value||!el('note').value.trim())return;
+ decision=el('verdict').value;note=el('note').value.trim();record()
+}
+function record(){
+ const stale=runOn!==snapshot;
+ page(4,'Local history',stale?'Earlier result is out of date':'Decision saved',
+ (stale?'<div class="callout err">client/controls.jsx changed. The old decision belongs to snapshot '+runOn+'. Review and approve a new run.</div>':'<span class="chip">TRACKED FILES UNCHANGED</span>')+
+ choice+'<p class="meta">Snapshot '+runOn+' · '+(scenario==='pass'?'Test passed':'Test failed')+'</p><h3 id="summary"></h3><div class="callout" id="saved"></div><p>Separate API race check remains open.</p>'+
+ nav(stale?btn('rerun','Review and rerun'):btn('edit','Simulate file change'),btn('reset','Delete and reset',false)));
+ el('summary').textContent=decision;el('saved').textContent=note
+}
+function rerun(){
+ previous={snapshot:runOn,decision,note,result:scenario==='pass'?'Test passed':'Test failed'};
+ decision='';note='';preview()
+}
+const actions={home,preview,run,open:unresolved,save,reset,rerun,edit:()=>{snapshot=String.fromCharCode(snapshot.charCodeAt(0)+1);record()},cancel:()=>{clearTimeout(timer);problem('Run stopped','No decision was recorded.')}};
+panel.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b&&!b.disabled)actions[b.dataset.do]()});
+el('reset').onclick=()=>{clearTimeout(timer);reset()};reset()
+</script>
+</body></html>
