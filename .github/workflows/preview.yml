@@ -1,0 +1,48 @@
+name: Publish the product study
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Review-Checks-Prototype.html
+      - Code0-Product-Study.pdf
+      - .github/workflows/preview.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-study-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Stage the prototype and its companion PDF
+        run: |
+          mkdir public
+          cp Review-Checks-Prototype.html public/index.html
+          cp Code0-Product-Study.pdf public/
+          grep -q 'href="Code0-Product-Study.pdf"' public/index.html
+          test "$(head -c 5 public/Code0-Product-Study.pdf)" = '%PDF-'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5
