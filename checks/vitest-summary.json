@@ -1,0 +1,34 @@
+{
+  "runner": "Vitest 5.1.2",
+  "file": "tests/desk.test.jsx",
+  "cases": [
+    {
+      "case": "desk requests aborts an old read and ignores a late success even if transport ignores cancellation",
+      "status": "skipped"
+    },
+    {
+      "case": "desk requests keeps borrower and due date after a failed request, then accepts a retry",
+      "status": "skipped"
+    },
+    {
+      "case": "desk requests sends a single checkout on a double-click and uses the returned record",
+      "status": "passed"
+    },
+    {
+      "case": "desk requests reloads the equipment on conflict",
+      "status": "skipped"
+    },
+    {
+      "case": "manager workflow registers, shows an empty inventory, then signs out",
+      "status": "skipped"
+    },
+    {
+      "case": "manager workflow creates, edits and deletes a record via the details dialog",
+      "status": "skipped"
+    },
+    {
+      "case": "manager workflow filters, checks out, returns and finds the archived loan by borrower",
+      "status": "skipped"
+    }
+  ]
+}

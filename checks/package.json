@@ -1,0 +1,15 @@
+{
+  "name": "review-checks-mongoose-probe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node query-options.mjs && node probe.mjs",
+    "test:query": "node query-options.mjs",
+    "test:database": "node probe.mjs"
+  },
+  "dependencies": {
+    "mongoose": "9.13.6",
+    "mongodb-memory-server-core": "12.0.0"
+  }
+}
